@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: slurm-pv
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteMany
+  nfs:
+    path: /srv/nfs/slurm
+    server: 10.81.91.100   # <--- Master Node IP
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: slurm-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+
+
+

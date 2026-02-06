@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: slurm-service
+  labels:
+    app: slurm
+spec:
+  clusterIP: None   # Headless Service (DNS direct pod IP give)
+  ports:
+    - port: 6817
+      targetPort: 6817
+      name: slurmctld
+  selector:
+    app: slurm-controller
+
+
+
+
+

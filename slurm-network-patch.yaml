@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: slurmctld-0
+spec:
+  clusterIP: None
+  selector:
+    app: slurm-controller # search the controller pod
+  ports:
+    - port: 6817
+      targetPort: 6817
+      name: slurmctld
+
+
+
+

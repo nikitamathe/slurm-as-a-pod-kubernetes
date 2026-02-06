@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: slurm-worker
+spec:
+  serviceName: "slurm-worker-svc"
+  replicas: 2
+  selector:
+    matchLabels:
+      app: slurm-worker
+  template:
+    metadata:
+      labels:
+        app: slurm-worker
+    spec:
+      containers:
+      - name: slurmd
+        image: ritik149/slurm-hpc:v7    # <--- NEW IMAGE v5
+        command: ["/entrypoint.sh", "slurmd"]  # <--- ORIGINAL COMMAND
+        ports:
+        - containerPort: 6818
+          name: slurmd
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - name: shared-data
+          mountPath: /mnt/slurm-data
+      volumes:
+      - name: shared-data
+        persistentVolumeClaim:
+          claimName: slurm-pvc

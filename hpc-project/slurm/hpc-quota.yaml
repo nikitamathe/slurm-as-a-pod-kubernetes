@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: slurm-budget-control  # Name of our quota policy
+spec:
+  hard:
+    # ---------------------------------------------------------
+    # RESTRICTIONS (The "Budget")
+    # ---------------------------------------------------------
+
+    # Maximum CPU cores this namespace can use in total
+    requests.cpu: "2"
+    limits.cpu: "4"
+
+    # Maximum RAM this namespace can use in total
+    requests.memory: "2Gi"
+    limits.memory: "4Gi"
+
+    # Maximum number of Pods allowed (Optional)
+    pods: "10"

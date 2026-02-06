@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: greedy-job
+spec:
+  containers:
+  - name: heavy-calc
+    image: nginx
+    resources:
+      limits:
+        memory: "1Gi"
+        cpu: "5"      # <--- Requesting 5 CPUs (Limit is 4)
+      requests:
+        memory: "1Gi"
+        cpu: "5"
+
+

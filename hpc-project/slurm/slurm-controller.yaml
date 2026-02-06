@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: slurmctld
+spec:
+  serviceName: "slurm-service"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: slurm-controller
+  template:
+    metadata:
+      labels:
+        app: slurm-controller
+    spec:
+      containers:
+      - name: slurmctld
+        image: ritik149/slurm-hpc:v7   # <--- Updated Image v7
+        command: ["/entrypoint.sh", "slurmctld"]
+        ports:
+        - containerPort: 6817
+          name: slurmctld
+        volumeMounts:
+        - name: shared-data
+          mountPath: /mnt/slurm-data
+      volumes:
+      - name: shared-data
+        persistentVolumeClaim:
+          claimName: slurm-pvc
